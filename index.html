@@ -138,7 +138,9 @@ html[data-tab-hidden] *,html[data-tab-hidden] *::before,html[data-tab-hidden] *:
 @media(max-width:480px){.memoitem.record-target{padding:24px 18px}.pic.record-target{padding:16px 12px 20px}}
 @media(prefers-reduced-motion:reduce){.sheet:has(.update-link:not([hidden])) .recent-updates:not([hidden]){animation:none!important}}
 /* UPDATE 07.3 — centered quarter and month title rules */
-.cal .heat:not(.year){margin-inline:auto;--cell:clamp(9px,calc((100vw - 156px)/15),20px);--cell-gap:clamp(2px,0.8vw,5px);gap:clamp(10px,3vw,30px)}
+.cal .heat:not(.year){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-inline:auto;--cell-gap:clamp(2px,0.65vw,5px);gap:clamp(10px,2.5vw,22px)}
+.cal .heat:not(.year) .heat-days{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:var(--cell-gap)}
+.cal .heat:not(.year) .heat-days .day{width:100%;height:auto;aspect-ratio:1}
 .cal .heat .month{border-bottom:1px solid var(--muted);height:38px;margin-bottom:9px;padding-bottom:7px;align-items:baseline}
 .cal .heat.year{margin-inline:0}
 </style></head><body>
