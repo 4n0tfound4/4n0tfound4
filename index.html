@@ -115,6 +115,13 @@ html[data-tab-hidden] *,html[data-tab-hidden] *::before,html[data-tab-hidden] *:
 .cal .heat-scroll{padding-bottom:16px}.cal .legend{margin-top:8px}
 @media(max-width:480px){.cal .heat{--cell-gap:5px;min-width:300px}.cal .heat.year{min-width:1050px}.memoitem.record-target{padding:20px 14px}.pic.record-target{padding:12px 8px 16px}}
 @media(prefers-reduced-motion:reduce){.recent-updates,.recent-updates .timeline-row{animation:none!important;transition:none!important}}
+
+/* UPDATE 07.5: independent month grids, responsive square cells */
+.cal .heat:not(.year){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;grid-auto-flow:row;grid-auto-columns:auto;align-items:start;justify-content:stretch;width:100%;min-width:0;gap:clamp(8px,2.5vw,22px);padding:2px 2px 4px;--cell-gap:clamp(2px,.65vw,5px)}
+.cal .heat:not(.year) .heat-month{min-width:0;width:100%;grid-row:1;container-type:inline-size}
+.cal .heat:not(.year) .heat-days{--square:calc((100cqw - 4 * var(--cell-gap)) / 5);grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(7,var(--square));grid-auto-flow:row;gap:var(--cell-gap)}
+.cal .heat:not(.year) .heat-days .day{display:block;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:1;padding:0}
+.cal .heat:not(.year) .month{height:38px;min-width:0;white-space:nowrap}
 </style><style>.connection{margin:12px 0;border:1px solid currentColor;padding:8px 10px;opacity:.9;display:flex;align-items:center;gap:9px;width:100%;background:none;color:inherit;text-align:left}.connection .new{margin-left:auto;color:var(--green,#739b80);font:11px monospace}.thread{padding:8px 0 4px 12px}.thread-tools{display:flex;justify-content:flex-end;gap:12px;margin-bottom:8px}.thread button{background:none;color:inherit;border:0;cursor:pointer;min-height:32px}.thread details{border-left:1px solid #8888;padding:0 0 12px 17px;position:relative}.thread details:before{content:'';position:absolute;left:-5px;top:12px;width:8px;height:8px;border:1px solid currentColor;border-radius:50%;background:var(--bg,#888)}.thread summary{cursor:pointer;list-style:none;font-size:12px;line-height:1.6}.thread summary::-webkit-details-marker{display:none}.thread summary:after{content:'＋';float:right}.thread details[open] summary:after{content:'−'}.thread .excerpt{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.7}.thread details[open] .excerpt{display:none}.thread p{white-space:pre-wrap;overflow-wrap:anywhere}.thread .new{color:#739b80}.thread .selected-record{font-weight:bold}</style><style>
 /* UPDATE 07 — shared design tokens */
 :root{--s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:40px;--s7:48px;--muted:#666;--motion-theme:.25s;--motion-scan:.25s;--motion-glass:.25s}
